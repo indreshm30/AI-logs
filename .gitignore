@@ -30,3 +30,4 @@ Thumbs.db
 venv/
 .env/
 .env
+data/models/qwen-model.gguf
