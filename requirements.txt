@@ -1,0 +1,21 @@
+# Core ML and AI Dependencies
+xgboost==2.0.3
+scikit-learn==1.4.0
+numpy==1.24.3
+pandas==2.0.3
+
+# LLM Dependencies
+langchain==0.1.5
+langchain-community==0.0.20
+llama-cpp-python==0.2.32
+
+# Kafka and Messaging
+kafka-python==2.0.2
+
+# Configuration and Environment
+python-dotenv==1.0.0
+
+# HTTP Requests for Teams Integration
+requests==2.31.0
+
+# Pickle is part of standard library - no need to specify

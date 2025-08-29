@@ -1,0 +1,119 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "SentinelLLM Log Analysis Dashboard",
+    "tags": ["sentinellm", "logs", "ai", "security"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Log Classification Rate",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(rate(logs_processed_total[5m]))",
+            "legendFormat": "Logs/sec"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Classification Distribution",
+        "type": "piechart",
+        "targets": [
+          {
+            "expr": "sum by (classification) (logs_classified_total)",
+            "legendFormat": "{{classification}}"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Error Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(logs_classified_total{classification=\"ERROR\"}[5m])",
+            "legendFormat": "ERROR logs/sec"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "Anomaly Detection",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "anomaly_score",
+            "legendFormat": "Anomaly Score"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 16
+        }
+      },
+      {
+        "id": 5,
+        "title": "Email Alerts Sent",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(email_alerts_sent_total)",
+            "legendFormat": "Total Emails"
+          }
+        ],
+        "gridPos": {
+          "h": 4,
+          "w": 12,
+          "x": 0,
+          "y": 24
+        }
+      },
+      {
+        "id": 6,
+        "title": "Teams Notifications Sent",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "sum(teams_notifications_sent_total)",
+            "legendFormat": "Total Teams Msgs"
+          }
+        ],
+        "gridPos": {
+          "h": 4,
+          "w": 12,
+          "x": 12,
+          "y": 24
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s",
+    "schemaVersion": 27,
+    "version": 1
+  }
+}

@@ -1,0 +1,27 @@
+FROM nvidia/cuda:11.8.0-devel-ubuntu22.04
+
+# Install Python and pip
+RUN apt-get update && apt-get install -y --no-install-recommends python3.10 python3.10-venv python3.10-dev python3-pip ninja-build wget && rm -rf /var/lib/apt/lists/*
+
+# Set Python as default
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.10 1
+RUN update-alternatives --install /usr/bin/pip pip /usr/bin/pip3 1
+
+WORKDIR /app
+
+# Create necessary directories
+RUN mkdir -p data/models config src
+
+# Copy requirements and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Download the Qwen LLM model
+RUN wget -O data/models/qwen-model.gguf https://huggingface.co/Qwen/Qwen2-1.5B-Instruct-GGUF/resolve/main/qwen2-1_5b-instruct-q4_k_m.gguf
+
+# Copy source code and models
+COPY src/ src/
+COPY data/models/ data/models/
+COPY config/ config/
+
+CMD ["python", "src/core/log_consumer.py"]
